@@ -1,53 +1,49 @@
-# final_project_retailsales
-This project analyzes retail sales data to uncover customer purchasing behavior using K-Means clustering and Random Forest classification, enabling data-driven marketing and product strategy decisions. 
+# Retail Sales Analysis Project
 
----
+This project analyzes retail sales data to understand customer purchasing behavior and predict product preferences. Using machine learning techniques like K-Means clustering for customer segmentation and Random Forest classification for product category prediction, we aim to provide actionable insights for retail businesses to optimize marketing strategies and inventory management.
 
 ## Dataset
-- **Source:** Kaggle – Retail Sales Dataset  
-- **Size:** 1,000 rows (synthetic retail data)  
-- **Features Include:**
-  - Transaction ID
-  - Date
-  - Customer ID
-  - Gender
-  - Age
-  - Product Category
-  - Quantity
-  - Price per Unit
-  - Total Amount
 
----
+- **Source:** [Kaggle - Retail Sales Dataset](https://www.kaggle.com/datasets/mohammadtalib786/retail-sales-dataset)
+- **Size:** 1,000 rows of synthetic retail transaction data
+- **Basic Statistics:**
+  - 3 product categories: Beauty, Clothing, Electronics
+  - Customer demographics: Age (18-70), Gender (Male/Female)
+  - Transaction details: Quantity, Price per Unit, Total Amount
+  - No missing values in the dataset
 
-## Problem Statement
-Retail businesses often struggle to understand how customer characteristics influence purchasing behavior. This project addresses:
+## How to Run the Code
 
-- How do **age and gender** impact buying patterns?
-- Which **product categories** generate the most revenue?
-- Can we **predict customer preferences** based on past behavior?
+### Prerequisites
+- Python 3.8 or higher
+- Jupyter Notebook or JupyterLab
 
----
+### Dependencies
+Install the required packages using pip:
+```
+pip install pandas scikit-learn matplotlib seaborn numpy
+```
 
-## Objectives
-- Segment customers into meaningful groups
-- Identify high-performing product categories
-- Predict purchasing behavior using machine learning
-- Provide actionable insights for business strategy
+### Execution Steps
+1. Clone or download this repository
+2. Place the dataset file `retail_sales_dataset.csv` in the `data/RetailSalesDataset/` directory
+3. Open the Jupyter notebook `retailsales_draft_notebook.ipynb`
+4. Run the cells sequentially to execute the analysis
 
----
+## Current Results Summary
 
-## Machine Learning Approaches
+### Models Implemented
+1. **Random Forest Classifier**: Predicts product categories based on customer demographics and transaction features
+   - Test Accuracy: ~31.5%
+   - Cross-validation Mean Accuracy: ~31.5%
+   - Training Time: ~0.86 seconds
 
-### 1. K-Means Clustering
-- Used to group customers based on:
-  - Age
-  - Gender
-  - Spending behavior
-- Helps identify distinct customer segments for targeted marketing
+2. **K-Means Clustering**: Segments customers into 3 clusters based on purchasing behavior
+   - Silhouette Score: ~0.16 (indicating weak cluster separation)
+   - Training Time: ~0.96 seconds
 
-### 2. Random Forest Classifier
-- Predicts product categories customers are likely to purchase
-- Uses demographic and transaction features
+### Preliminary Performance
+The models show moderate performance with room for improvement. The Random Forest classifier performs better than random guessing but has low accuracy, suggesting the need for feature engineering or hyperparameter tuning. K-Means clustering reveals some customer segments but with overlapping clusters, indicating complex purchasing patterns that may require more sophisticated approaches.
 - Captures nonlinear relationships in the data
 
 ---
